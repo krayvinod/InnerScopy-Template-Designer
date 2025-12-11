@@ -1,0 +1,66 @@
+﻿<Window x:Class="InnerScopy_Template_Designer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:InnerScopy_Template_Designer"
+        mc:Ignorable="d"
+        Title="Template Designer" 
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Height="800" Width="1200">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <StackPanel Grid.Column="0" Margin="8">
+            <TextBlock FontWeight="Bold" Text="Template" />
+            <TextBox x:Name="TxtName" Margin="0,6" />
+
+
+            <TextBlock Text="Page Size" Margin="0,10,0,4"/>
+            <ComboBox x:Name="CmbPageSize" SelectedIndex="0">
+                <ComboBoxItem>A4</ComboBoxItem>
+                <ComboBoxItem>Letter</ComboBoxItem>
+                <ComboBoxItem>Legal</ComboBoxItem>
+            </ComboBox>
+
+
+            <CheckBox x:Name="ChkDouble" Content="Double page" Margin="0,8"/>
+
+
+            <TextBlock Text="Fields" Margin="0,10,0,4"/>
+            <Button x:Name="BtnAddField" Click="BtnAddField_Click">Add Text Field</Button>
+            <Button x:Name="BtnAddImage" Click="BtnAddImage_Click" Margin="0,6">Add Image Placeholder</Button>
+
+
+            <TextBlock Text="Images limit: 4 (single) / 6 (double)" Margin="0,12,0,4" FontStyle="Italic"/>
+
+
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                <Button x:Name="BtnSave" Click="BtnSave_Click">Save Template</Button>
+                <Button x:Name="BtnLoad" Click="BtnLoad_Click" Margin="6,0">Load Template</Button>
+            </StackPanel>
+
+
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button x:Name="BtnGen" Click="BtnGen_Click">Generate PDF (sample)</Button>
+                <Button x:Name="BtnClear" Click="BtnClear_Click" Margin="6,0">Clear</Button>
+            </StackPanel>
+
+
+            <TextBlock Text="Template Items" Margin="0,12,0,4"/>
+            <ListBox x:Name="LstItems" Height="300"/>
+        </StackPanel>
+
+
+        <Border Grid.Column="1" Margin="8" BorderBrush="Gray" BorderThickness="1">
+            <ScrollViewer>
+                <Canvas x:Name="DesignCanvas" Background="White" Width="600" Height="842"/>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</Window>
